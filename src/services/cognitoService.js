@@ -2,21 +2,18 @@ const AmazonCognitoIdentity = require('amazon-cognito-identity-js');
 const AWS = require('aws-sdk');
 const { CognitoUserPool, CognitoUser, AuthenticationDetails } = AmazonCognitoIdentity;
 
-const poolData = {
-  UserPoolId:  "ap-southeast-1_5BkBqS6TB",
-  ClientId:"7ngdf3st3c2d0g366e8c3otlup",
-};
-const userPool = new CognitoUserPool(poolData);
+const userPool = new CognitoUserPool({
+  UserPoolId: process.env.COGNITO_USER_POOL_ID,
+  ClientId: process.env.COGNITO_CLIENT_ID,
+});
 
 // Sign up a new user
 const signUpUser = (email, password) => {
   return new Promise((resolve, reject) => {
-    userPool.signUp(email, password, [], null, (err, result) => {
-      if (err) {
-        reject(err);
-      } else {
-        resolve(result.user);
-      }
+    const attributes = [new CognitoUserAttribute({ Name: 'email', Value: email })];
+    userPool.signUp(email, password, attributes, null, (err, result) => {
+      if (err) return reject(err);
+      resolve({ username: result.user.getUsername(), userConfirmed: result.userConfirmed });
     });
   });
 };
