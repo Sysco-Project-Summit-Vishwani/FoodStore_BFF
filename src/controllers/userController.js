@@ -1,5 +1,5 @@
 const axios = require('axios');
-const BASE_URL = "http://localhost:8080/api/v1/users"; 
+const BASE_URL = process.env.USER_SERVICE_URL || 'http://localhost:8082/api/v1/users';
 const logger = require('../utils/logger');
 const FormData = require('form-data');
 const { signUpUser, signInUser } = require('../services/cognitoService');
@@ -8,28 +8,26 @@ const fs = require('fs');
 
 
 exports.signUp = async (req, res) => {
-    const { username, email, password } = req.body;
-  
-    try {
-      const user = await signUpUser(username, email, password);
-      res.status(201).json({ message: 'User registered successfully', user });
-    } catch (error) {
-      res.status(500).json({ message: 'Failed to sign up', error: error.message });
-    }
-  };
+  const { email, password } = req.body;
+  if (!email || !password) {
+    return res.status(400).json({ message: 'email and password are required' });
+  }
+  try {
+    const user = await signUpUser(email, password);
+    res.status(201).json({ message: 'User registered successfully', user });
+  } catch (error) {
+    res.status(400).json({ message: 'Failed to sign up', error: error.message });
+  }
+};
 
 exports.signIn = async (req, res) => {
-    const { username, email, password } = req.body;
-
-    
-  
-    try {
-      const tokens = await signInUser(username, email, password);
-      res.status(200).json(tokens);
-      
-    } catch (error) {
-      res.status(401).json({ message: 'Invalid credentials', error: error.message });
-    }
+  const { email, password } = req.body;
+  try {
+    const tokens = await signInUser(email, password);
+    res.status(200).json(tokens);
+  } catch (error) {
+    res.status(401).json({ message: 'Invalid credentials', error: error.message });
+  }
 };
 
 exports.getAllUsers = async (req, res, next) => {

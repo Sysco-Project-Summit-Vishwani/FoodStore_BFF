@@ -1,5 +1,5 @@
 const axios = require('axios');
-const BASE_URL ="http://localhost:8081/api/v1/products";
+const BASE_URL = process.env.PRODUCT_SERVICE_URL || 'http://localhost:8081/api/v1/products';
 const logger = require('../utils/logger')
 const FormData = require('form-data');
 const fs = require('fs');
@@ -66,7 +66,7 @@ exports.updateProduct = async (req, res,next) => {
             formData.append('image', fs.createReadStream(req.file.path));
         }
 
-        const response = await axios.put(`${BASE_URL}`, formData, {
+        const response = await axios.put(`${BASE_URL}/${id}`, formData, {
             headers: {
                 ...formData.getHeaders(),
             },
