@@ -4,6 +4,7 @@ const cors = require('cors');
 const productRoutes = require('./src/routes/productRoutes');
 const userRoutes = require('./src/routes/userRoutes');
 const cartRoutes = require('./src/routes/cartRoutes');
+const orderRoutes = require('./src/routes/orderRoutes');
 const errorHandler = require('./src/middlewares/errorHandler');
 
 const allowedOrigins = (process.env.ALLOWED_ORIGINS || 'http://localhost:9000').split(',');
@@ -27,6 +28,7 @@ app.use(express.json());
 app.use('/api/products', productRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/cart', cartRoutes);
+app.use('/api/orders', orderRoutes);
 app.use((req, res) => res.status(404).json({ status: 404, message: 'Not found' }));
 app.use(errorHandler);
 
