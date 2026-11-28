@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "jest"
   },
   "keywords": [],
   "author": "",
@@ -12,7 +12,7 @@
   "dependencies": {
     "@aws-sdk/client-cognito-identity-provider": "^3.687.0",
     "amazon-cognito-identity-js": "^6.3.12",
-    "aws-sdk": "^2.1692.0",
+    "aws-jwt-verify": "^5.2.1",
     "axios": "^1.7.4",
     "body-parser": "^1.20.2",
     "config": "^3.3.12",
@@ -20,6 +20,12 @@
     "dotenv": "^16.4.5",
     "express": "^4.19.2",
     "form-data": "^4.0.0",
+    "multer": "^2.5.0",
     "winston": "^3.14.2"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2",
+    "nock": "^13.5.6",
+    "supertest": "^7.3.2"
   }
 }
